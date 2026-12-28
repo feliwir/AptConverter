@@ -802,7 +802,7 @@ void ActionHelper::APT_ProcessActions(tinyxml2::XMLDocument& doc,tinyxml2::XMLEl
 		{
             uint8_t val = *(uint8_t *)a;
             auto node = doc.NewElement("pushregister");
-            node->SetAttribute("val", action);
+            node->SetAttribute("val", val);
             (is_func) ? df_node->InsertEndChild(node) : parent->InsertEndChild(node);
 
 			a += 1;
@@ -816,6 +816,8 @@ void ActionHelper::APT_ProcessActions(tinyxml2::XMLDocument& doc,tinyxml2::XMLEl
             (is_func) ? df_node->InsertEndChild(node) : parent->InsertEndChild(node);
 
 			a += 2;
+
+			break;
 		}
 		case EA_PUSHSHORT:
 		{
@@ -840,7 +842,7 @@ void ActionHelper::APT_ProcessActions(tinyxml2::XMLDocument& doc,tinyxml2::XMLEl
 		case EA_PUSHLONG:
 		{
             uint32_t val = *(uint32_t*)a;
-            auto node = doc.NewElement("pushvalue");
+            auto node = doc.NewElement("pushlong");
             node->SetAttribute("val", val);
             (is_func) ? df_node->InsertEndChild(node) : parent->InsertEndChild(node);
 			a += 4;
